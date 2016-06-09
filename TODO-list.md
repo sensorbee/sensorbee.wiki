@@ -1,5 +1,12 @@
 TODOs imported from PFN's discussion note.
 
+### defaultDynamicTopology.Stop doesn't stop when it has a cycle
+
+nobu:
+When defaultDynamicTopology has a cycle, graceful stop doesn't work. To solve this problem, defaultDynamicTopology should have graph management capability.
+
+I think just forcing a topology to stop after timeout is fine in the first version. "ForceStop" can be provided as the combination of disabling graceful stop mode and sending a stop signal in core.dataSources.
+
 ### Remove existing golint errors
 
 Just do it.
