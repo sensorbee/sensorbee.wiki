@@ -77,3 +77,37 @@ We're planning to have `sensorbee top` command. So, let's disucss what informati
         SELECT RSTREAM * FROM remote('bar', 'foo', 'abc', 8090) [RANGE 1 TUPLES];
 
 (yet under discussion)
+
+### Declaring function volatility?
+
+tgp:
+
+In PostgreSQL (see <http://www.postgresql.org/docs/9.1/static/xfunc-volatility.html>, functions can be declared as one of:
+* `VOLATILE`: can do anything, including DB modifications, and even return a different result on every call
+* `STABLE`: cannot modify the DB and returns the same result for given input parameters in the scope of a statement
+* `IMMUTABLE`: cannot modify the DB and returns the same result for given input parameters forever
+
+Examples for each class are:
+* `random()`
+* `current_timestamp()` (← this returns the start time of a transaction)
+* `abs()`
+
+I was wondering whether we should offer an ability to declare volatility in BQL or assume some class. For example, in the case of `SELECT avg(random()) AS r1, avg(random()) AS r2 FROM ...` in BQL, the current codebase will use only one value of `random()` for each input row, therefore r1 and r2 will be the same in the end. (Note: In `SELECT random() AS r1, random() AS r2`, this is not the case.)
+
+Even though this is a constructed case, I think that when we have functions to modify or query a machine learning model, this may become important, so I was wondering if we should assume some volatility level and/or side-effect behavior?
+
+Similar to what we discussed about detecting UD(A)F type from its parameters, we may not be able to detect automatically whether a UDF is volatile or not.
+
+To deal with this issue independent of whether some particular function is volatile or not, I added a `Volatility()` method to `execution.FlatExpression` and just assume for now that all UDFs are volatile. Parameters to aggregate functions that are volatile are then not re-used within a row, but they are computed as often as they mentioned:
+* For `SELECT sum(a)/count(a)`, the (immutable) expression `a` is only evaluated and collected once for every row, so the array passed in to `Sum.Call()` and `Count.Call()` is the same object.
+* However, in `SELECT sum(f(a))/count(f(a))`, the (volatile) expression `f(a)` is computed twice per row and the arrays passed to `Sum.Call()` and `Count.Call()` are distinct.
+
+We can deal with the question of how to mark a certain UDF as immutable later, but at least for now we are safe with respect to `random()`.
+
+nobu:
+I think this will be necessary later but felt it could be too early to work on right now. Changes in the PR seem minimal, though.
+
+In terms of UD(A)F, we'll be able to add the method to them later or define something like `Volatilityer` (`tier`?).
+
+tgp:
+Volatilitier, that would be great :D
