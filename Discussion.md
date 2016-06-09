@@ -34,3 +34,15 @@ Of course, there's a problem like schema change, though.
 tgp:
 
 I think in PostgreSQL you can do CREATE OR REPLACE VIEW only as long as the schema doesn't change; that would be a possibility.
+
+### Output performance statistics
+
+tgp:
+
+To debug performance of UDFs, it would be very helpful if we had a function to output execution times of each box in a SensorBee topology. (We already have the possibility to store the processing flow's trace in every tuple, so I think the data is already available, it just needs to be collected, persisted and visualized.) I imagine a diagram that shows the average processing time (plus standard deviation etc.) of tuples per box, queue waiting time and possibly others; maybe even rendered on top of a graph
+
+I wonder if it is also possible to get the memory usage caused by each box (in order to find memory leaks), but even it is possible to obtain that information, I think it is not readily available yet.
+
+nobu:
+
+We're planning to have `sensorbee top` command. So, let's disucss what information the command should output next week! This feature is very exciting to have.
