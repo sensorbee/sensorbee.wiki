@@ -1,5 +1,9 @@
 TODOs imported from PFN's discussion note.
 
+### Remove existing golint errors
+
+Just do it.
+
 ### Kind BQL parse error reporting
 
 Parse errors should be more user-friendly. Creating a rule for every word may solve this problem because a parser can track what it has parsed so far.
