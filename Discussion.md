@@ -63,3 +63,17 @@ I wonder if it is also possible to get the memory usage caused by each box (in o
 nobu:
 
 We're planning to have `sensorbee top` command. So, let's disucss what information the command should output next week! This feature is very exciting to have.
+
+### Remote SensorBee instances: Load Shedding
+
+1. As a source:
+
+        CREATE SOURCE hoge TYPE websocket WITH host='abc', port=8090,
+          topology='foo', stream='bar';
+        SELECT RSTREAM * FROM hoge [RANGE 1 TUPLES];
+
+2. As a UDSF:
+
+        SELECT RSTREAM * FROM remote('bar', 'foo', 'abc', 8090) [RANGE 1 TUPLES];
+
+(yet under discussion)
