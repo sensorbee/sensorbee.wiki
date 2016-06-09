@@ -1,5 +1,9 @@
 TODOs imported from PFN's discussion note.
 
+### Use a better buffer data structure
+
+The slice of tuples was replaced by a list in BQL executor, but as discussed there this should be possible with no memory allocation and constant append/remove using a ring buffer etc.
+
 ### Blob conversion from string and array
 
 nobu:
