@@ -49,3 +49,11 @@ tgp:
 
 I wanted to handle this issue, but I don't know if we actually need the feature. As far as I understand, traditional UNIX daemons have flags to daemonize or run in the foreground, plus parameters to set the PID file, as described in this issue.
 However, current service managers (e.g., systemd, start-stop-daemon, supervisord, runit, also docker) seem to execute binaries in the "run in the foreground" mode and write the PID file (if needed at all) themselves. I think that if we add a PID option, we seem to support a run mode that requires a whole lot more functionality (like --daemon etc.), maybe more than we would like to add.
+
+### Visualize processing graph
+
+tgp:
+
+I received a request to visualize the processing graph of SensorBee using graphviz etc. to understand which data is flowing where. I could imagine some pretty nice graph, like which column flows into which other column, but even if it is just on the stream level (no columns) it may be nice to have.
+
+However, I don't know if this is actually helpful for debugging and how high the priority for this is, just creating the issue for reference and discussion.
