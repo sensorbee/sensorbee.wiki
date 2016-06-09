@@ -1,5 +1,12 @@
 TODOs imported from PFN's discussion note.
 
+### Blob conversion from string and array
+
+nobu:
+I think the current specification of casting is fine. So, I just want to have UDFs which convert a string or an array to a blob.
+
+For a string, I want to have a UDF which just performs []byte(str) in Go. For an array, the UDF converts it to []byte and results in an error when the array contains a value which is not an integer (float having an integer value should be valid) or is an integer but it's less than 0 or greater than 255.
+
 ### defaultDynamicTopology.Stop doesn't stop when it has a cycle
 
 nobu:
