@@ -37,4 +37,4 @@ Convey("...", FailureContinues, func() {
 
 The worst drawback is that it can be very difficult to find a test case which failed. If GoConvey supported something like `So(...).OnFailure(func() { fmt.Println("hogehoge") })`, it wouldn't be a problem.
 
-After doing this, all tests should be executed less than one seconds (it takes 2.6 sec in my environment now). If it became difficult to maintain test fast, we should probably split up the repository to per-package repositories. In most cases, running GoConvey under the specific package while development works. We can perform thorough tests before we push a PR. However, modifying bql package is currently pretty stressful (it's a lot better than Sedue, though, whose tests take over 30 min!).
+After doing this, all tests should be executed less than one seconds (it takes 2.6 sec in my environment now). If it became difficult to maintain test fast, we should probably split up the repository to per-package repositories. In most cases, running GoConvey under the specific package while development works. We can perform thorough tests before we push a PR. However, modifying bql package is currently pretty stressful.
