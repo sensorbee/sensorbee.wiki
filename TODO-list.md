@@ -1,5 +1,9 @@
 TODOs imported from PFN's discussion note.
 
+### Log stacktrace on panic
+
+Stacktrace of panic in a goroutine can be logged a little cleanly with logrus. So, it should be logged on recovery.
+
 ### Use a better buffer data structure
 
 The slice of tuples was replaced by a list in BQL executor, but as discussed there this should be possible with no memory allocation and constant append/remove using a ring buffer etc.
