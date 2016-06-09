@@ -1,5 +1,11 @@
 TODOs imported from PFN's discussion note.
 
+### Perform expression simplification
+
+Right now, the parsed expressions are converted into evaluators as is, without any optimization. However, we could do some optimizations where constants are involved (do computations at statement compile time) in order to save function calls.
+
+In the focus of this issue, I think we should compute all foldable expressions at (statement) compile time.
+
 ### List topologies and nodes in a topology
 
 sensorbee shell should support listing topologies and nodes. It should be something like `SHOW TABLES` or `\d` in psql.
