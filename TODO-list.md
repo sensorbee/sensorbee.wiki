@@ -1,5 +1,14 @@
 TODOs imported from PFN's discussion note.
 
+### Parameter validator
+
+Failing on passing correct parameters is one of the most painful configuration process. If the parameter validation error reporting is terrible, we'll lose lots of users. SourceCreator and SinkCreator should be able to validate their parameters somehow and to return very kind validation error reporting for users.
+
+It can be done in some ways:
+
+1. Provide `type Validator interface` which has a method to validate params. If a Creator implements the interface, validation can be performed.
+2. Provide a schema for parameters.
+
 ### Real UDAF
 
 nobu:
