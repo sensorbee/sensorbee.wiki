@@ -1,0 +1,33 @@
+TODOs imported from PFN's discussion note.
+
+### Real UDAF
+
+nobu:
+
+Currently, UDAFs are implemented on UDF interface. Although it's a very handy approach to introduce aggregates, it isn't as efficient as it could be. I don't think it's the right timing to implement UDAF interface at the moment, but we should think about it soon.
+
+Its interface can be something like below (this is not a final decision and it's just an example):
+
+```
+type UDAF interface {
+  Add(id int64, d data.Map) error
+  Remove(id int64) error
+  Result() data.Value
+}
+```
+
+Pros of having UDAF interface is that:
+
+* Some algorithms can be very efficient if tuples are processed in FIFO order.
+    * For example, min/max can be implemented O(1) amort.
+* Semantic load shedding can be provided.
+
+Because existing UDAFs defined on UDF can easily be wrapped by UDAF, we can introduce this new interface without breaking compatibility.
+
+tgp:
+I agree that this is a nice thing to have because we don't need to store an array with all values in that group, but can just pass in one value after another (and we can also parallelize this in some cases).
+
+A thing to keep in mind: If we want sorted aggregate input (`SELECT array_agg(x ORDER BY y) FROM ...`) then we need to build an array anyway (I think), so in the backend we may have to implement both methods.
+
+nobu:
+(Just a memo) We can probably support something like push down, which allows a UDAF to manage the order by itself instead of passing all tuples everytime. Then, a UDAF using FPGA or GPU can manage their RAM efficiently.
