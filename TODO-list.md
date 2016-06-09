@@ -40,3 +40,10 @@ A thing to keep in mind: If we want sorted aggregate input (`SELECT array_agg(x 
 
 nobu:
 (Just a memo) We can probably support something like push down, which allows a UDAF to manage the order by itself instead of passing all tuples everytime. Then, a UDAF using FPGA or GPU can manage their RAM efficiently.
+
+### pid file
+
+It's better to have an option to generate a pid file for *nix systems.
+
+I wanted to handle this issue, but I don't know if we actually need the feature. As far as I understand, traditional UNIX daemons have flags to daemonize or run in the foreground, plus parameters to set the PID file, as described in this issue.
+However, current service managers (e.g., systemd, start-stop-daemon, supervisord, runit, also docker) seem to execute binaries in the "run in the foreground" mode and write the PID file (if needed at all) themselves. I think that if we add a PID option, we seem to support a run mode that requires a whole lot more functionality (like --daemon etc.), maybe more than we would like to add.
