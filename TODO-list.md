@@ -1,5 +1,9 @@
 TODOs imported from PFN's discussion note.
 
+### Kind BQL parse error reporting
+
+Parse errors should be more user-friendly. Creating a rule for every word may solve this problem because a parser can track what it has parsed so far.
+
 ### Dynamic parallelism customization
 
 core.dataSources should be able to change parallelism dynamically. It'd be useful when a user wants to accelerate a Box which became a bottle-neck of the topology in the production environment.
