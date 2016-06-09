@@ -8,7 +8,7 @@ Ideally, a source or a box shouldn't run any process while it isn't (indirectly)
 
 -> This feature well be useful but cannot implement it on stream dataflow because SensorBee is adopted dynamic topology model.
 
-### Requirements for highly averable and fault tolerant operation
+### Requirements for highly available and fault tolerant operation
 
 This is a mere note for expected requirements:
 
