@@ -1,5 +1,9 @@
 TODOs imported from PFN's discussion note.
 
+### List topologies and nodes in a topology
+
+sensorbee shell should support listing topologies and nodes. It should be something like `SHOW TABLES` or `\d` in psql.
+
 ### Log stacktrace on panic
 
 Stacktrace of panic in a goroutine can be logged a little cleanly with logrus. So, it should be logged on recovery.
