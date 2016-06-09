@@ -76,3 +76,28 @@ tgp:
 I received a request to visualize the processing graph of SensorBee using graphviz etc. to understand which data is flowing where. I could imagine some pretty nice graph, like which column flows into which other column, but even if it is just on the stream level (no columns) it may be nice to have.
 
 However, I don't know if this is actually helpful for debugging and how high the priority for this is, just creating the issue for reference and discussion.
+
+### Get helper for data.Map
+
+nobu:
+
+We want to have a helper function to do the following:
+
+```
+if v, err := m.Get(path); err != nil {
+  return nil, good_error_information
+} else if specificTypeValue, err := data.To/AsT(v); err != nil {
+  return nil, very_good_error_information
+} else {
+  return specificTypeValue, nil
+}
+```
+
+notes:
+
+* This feature should be provided as functions, not methods.
+* We have to provide two functions for each type: a function for required keys and a function for optional parameters.
+* The caller should be able to distinguish an error that the key is not found from other errors.
+* A error **eventually** needs to include the path in its message.
+
+  * currently not sure who add the information at where.
