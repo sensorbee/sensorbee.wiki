@@ -45,5 +45,7 @@ nobu:
 
 It's better to have an option to generate a pid file for *nix systems.
 
+tgp:
+
 I wanted to handle this issue, but I don't know if we actually need the feature. As far as I understand, traditional UNIX daemons have flags to daemonize or run in the foreground, plus parameters to set the PID file, as described in this issue.
 However, current service managers (e.g., systemd, start-stop-daemon, supervisord, runit, also docker) seem to execute binaries in the "run in the foreground" mode and write the PID file (if needed at all) themselves. I think that if we add a PID option, we seem to support a run mode that requires a whole lot more functionality (like --daemon etc.), maybe more than we would like to add.
