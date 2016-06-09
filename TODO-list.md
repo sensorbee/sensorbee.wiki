@@ -1,5 +1,9 @@
 TODOs imported from PFN's discussion note.
 
+### Dynamic parallelism customization
+
+core.dataSources should be able to change parallelism dynamically. It'd be useful when a user wants to accelerate a Box which became a bottle-neck of the topology in the production environment.
+
 ### Parameter validator
 
 Failing on passing correct parameters is one of the most painful configuration process. If the parameter validation error reporting is terrible, we'll lose lots of users. SourceCreator and SinkCreator should be able to validate their parameters somehow and to return very kind validation error reporting for users.
