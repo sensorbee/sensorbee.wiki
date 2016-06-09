@@ -1,5 +1,22 @@
 Discussion topics imported from PFN repo.
 
+### Sliding step and computation timing issue
+
+BQL should support sliding steps of windows. At the same time, it should also refine the computation timing. Possible methods are:
+
+1. SELECT is computed every time a new tuple arrives
+2. SELECT is computed only when a window is a full of tuples
+
+  * "full" cannot be defined for time-based windows
+
+3. SELECT is cimputed only when a window slides
+
+  * the computation delays
+
+Users may select the optimal timing.
+
+We need to think of how 2 and 3 work with joins.
+
 ### Source should be able to do nothing while it doesn't have a destination
 
 Sources doesn't have to consume resources (CPU/memory/etc) while it doesn't have output destinations. This can be implemented by passing a special Writer to GenerateStream. The Writer implements a method to notify the destination status change.
