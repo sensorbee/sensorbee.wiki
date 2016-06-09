@@ -1,4 +1,4 @@
-Discussion topics imported from PFN repo
+Discussion topics imported from PFN repo.
 
 ### Source should be able to do nothing while it doesn't have a destination
 
@@ -22,3 +22,15 @@ This is a mere note for expected requirements:
 Some of these requirements should be implemented as a part of DIMo management tool.
 
 For high availability and falt tolerance, the following paper may describe what we need: High-Availability Algorithms for Distributed Stream Processing.
+
+### UPDATE STREAM?
+
+nobu:
+
+I sometimes want to change a BQL statement a little without rebooting SensorBee to see how its behavior changes. I can easily do it by DROP and CREATE again if the box isn't connected to any other stream or sinks. However, when the box is connected to others, there needs to be a way to update the internal of the box without disconnecting it from them.
+
+Of course, there's a problem like schema change, though.
+
+tgp:
+
+I think in PostgreSQL you can do CREATE OR REPLACE VIEW only as long as the schema doesn't change; that would be a possibility.
