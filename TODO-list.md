@@ -18,13 +18,6 @@ Stacktrace of panic in a goroutine can be logged a little cleanly with logrus. S
 
 The slice of tuples was replaced by a list in BQL executor, but as discussed there this should be possible with no memory allocation and constant append/remove using a ring buffer etc.
 
-### Blob conversion from string and array
-
-nobu:
-I think the current specification of casting is fine. So, I just want to have UDFs which convert a string or an array to a blob.
-
-For a string, I want to have a UDF which just performs []byte(str) in Go. For an array, the UDF converts it to []byte and results in an error when the array contains a value which is not an integer (float having an integer value should be valid) or is an integer but it's less than 0 or greater than 255.
-
 ### defaultDynamicTopology.Stop doesn't stop when it has a cycle
 
 nobu:
